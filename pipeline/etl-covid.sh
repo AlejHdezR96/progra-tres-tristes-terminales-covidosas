@@ -7,4 +7,4 @@ curl https://datos.covid-19.conacyt.mx/Downloads/Files/Casos_Diarios_Estado_Naci
 
 # 2. Crea el esquema clean dentro de duckdb
 
-duckdb data/db/covid_confirmados.duckdb
+duckdb data/db/covid_confirmados.duckdb -f sql/01_raw.sql
