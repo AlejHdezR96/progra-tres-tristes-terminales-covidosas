@@ -13,3 +13,6 @@ curl -L https://datos.covid-19.conacyt.mx/Downloads/Files/Casos_Diarios_Estado_N
 
 # 2. Crea el esquema raw dentro de duckdb
 duckdb data/db/covid.duckdb -f sql/01_raw.sql
+
+# 3. Crea el esquema clean dentro de duckdb
+duckdb data/db/<nombre>.duckdb -f sql/02_clean.sql
