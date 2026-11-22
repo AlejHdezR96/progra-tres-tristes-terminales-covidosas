@@ -16,3 +16,7 @@ duckdb data/db/covid.duckdb -f sql/01_raw.sql
 
 # 3. Crea el esquema clean dentro de duckdb
 duckdb data/db/covid.duckdb -f sql/02_clean.sql
+
+# 4. Crea el modelo dentro dentro de duckdb
+duckdb data/db/covid.duckdb -f sql/03_model.sql
+
