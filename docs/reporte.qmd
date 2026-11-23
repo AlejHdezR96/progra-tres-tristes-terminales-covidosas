@@ -1,0 +1,66 @@
+---
+title: "Una mirada a la evolución de la pandemia de Covid-19 en México"
+author: "Lesli Álvarez, Manuel Patiño y Carlos Hernández"
+date: 22 de noviembre de 2026
+lang: es
+format: 
+  html:
+    toc: true
+    theme: cosmo
+---
+
+## Introducción
+
+**Pregunta central:** ¿Cómo evolucionaron los casos confirmados y las defunciones por COVID-19 en México entre 2020 y 2023, y cómo variaron entre entidades federativas?
+
+**Fuente:** Datos de la Dirección General de Epidemiología de la Secretaría de Salud, publicados en el portal COVID-19 de la SECIHTI, antes CONACYT y CONAHCYT (<https://datos.covid-19.conacyt.mx/>), con corte al 25 de junio de 2023. La base contiene conteos diarios de casos confirmados, defunciones, pruebas negativas y casos sospechosos para las 32 entidades federativas.
+
+**Periodo:** Febrero de 2020 a junio de 2023.
+
+**Audiencia:** tomadores de decisiones y personas interesadas en políticas de salud pública que quieran entender cómo se comportó la pandemia en el tiempo y en el territorio.
+
+## Resumen ejecutivo
+
+- **Los contagios y las muertes no llegaron al mismo tiempo.** El día con más casos confirmados fue el 17 de enero de 2022, con 81,302, mientras que las defunciones alcanzaron su máximo un año antes, en enero de 2021. Las olas más recientes tuvieron muchos contagios, pero cada vez menos muertes.
+- **Ajustar por población cambia el mapa.** Por cada 100 mil habitantes, los estados con más casos fueron la Ciudad de México, Baja California Sur y Colima; estados muy poblados, como el Estado de México, quedan por debajo cuando se compara de forma proporcional.
+- **Con el tiempo, la pandemia se sincronizó entre estados.** En las primeras olas, cada estado tuvo su pico en un momento distinto; en la de enero de 2022, los 32 estados lo tuvieron en las mismas semanas.
+
+## Resultados
+
+### Los contagios y las muertes no llegaron al mismo tiempo
+
+![Casos diarios de COVID-19 en México. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P1_Casos_Diarios.png){fig-alt="Casos diarios de COVID-19 en México, desglosados en casos confirmados, defunciones, negativos y sospechosos."}
+
+**Interpretación:** Alrededor de enero de 2022 aparece un pico en las cuatro variables (confirmados, defunciones, negativos y sospechosos). Se puede decir que fue un periodo complicado para México, porque hubo muchos casos confirmados, decesos, sospechosos e incluso negativos. Es probable que en ese momento ya se esperara una nueva ola y por eso se hicieran más pruebas, aunque la base no trae directamente el número de pruebas (se puede aproximar con los casos confirmados y las pruebas negativas), ni se especifica si fue constante a lo largo del periodo. Aun así, fue el periodo con más casos confirmados de covid: el día con más casos fue el 17 de enero de 2022, con 81,302.
+
+Con las defunciones no pasó lo mismo. Esto tiene sentido si consideramos que para esas fechas una gran parte de la población ya estaba vacunada contra el covid.
+
+El pico de defunciones se dio alrededor de enero de 2021. En México, la vacunación empezó en diciembre de 2020 con el personal de salud y en febrero de 2021 con los mayores de 60 años, así que en ese momento la mayoría de la población todavía no contaba con esa protección.
+
+En la gráfica de casos confirmados se distinguen 6 olas de contagio, aunque la primera y la última se ven más tenues que las otras cuatro. Esto tiene sentido, ya que al principio el virus apenas se estaba propagando y, aunque ya había "muchos" casos, todavía no llegaba a la mayor parte de la población. La última ola, más tenue, podría explicarse por la inmunidad que dio la vacunación y por la inmunidad "natural" de quienes ya se habían contagiado. Además, para entonces circulaba otra variante (ómicron), que causaba una enfermedad más leve, y la gente se hacía menos pruebas.
+
+### Ajustar por población cambia el orden de los estados
+
+![Casos por cada 100 mil habitantes, por estado. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P3_Casos_100k_Estado.png){fig-alt="Casos confirmados de COVID-19 por cada 100 mil habitantes en cada estado (2020-2023), de mayor a menor tasa."}
+
+**Interpretación:** En números absolutos, la Ciudad de México, el Estado de México y Nuevo León fueron los estados con más casos confirmados: los tres tienen mucha población, una alta densidad o ambas cosas, así que es lógico que registraran más casos. Pero al ajustar por población, como en esta figura, el orden cambia: por cada 100 mil habitantes, los estados con más casos fueron la Ciudad de México, Baja California Sur y Colima, y el Estado de México queda en la mitad de abajo, porque sus muchos casos se explicaban sobre todo por su población. Aun así, este orden también depende de cuántas pruebas hacía cada estado; la Ciudad de México hizo muchas más por habitante que el resto, así que parte de su tasa alta puede deberse a que medía mejor.
+
+### Los picos no llegaron al mismo tiempo a todos los estados
+
+![Casos confirmados (arriba) y defunciones (abajo) por semana en cada estado, por cada 100 mil habitantes. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P5_picos.png){fig-alt="Dos mapas de calor, uno sobre otro. Cada renglón es un estado y cada columna una semana, de 2020 a 2023. El color más oscuro indica más casos o más defunciones por cada 100 mil habitantes."}
+
+Cada renglón es un estado y cada columna, una semana; entre más oscuro el color, más casos o defunciones por cada 100 mil habitantes.
+
+**Interpretación:** En las primeras olas, cada estado tuvo su pico en un momento distinto: en la de 2020, unos llegaron a su máximo en mayo y otros hasta septiembre. En cambio, la ola de enero de 2022 aparece como una franja vertical que cruza los 32 estados: todos tuvieron su pico en las mismas semanas. En esa ola se registró la tasa de casos más alta, en Baja California Sur. Las defunciones cuentan otra historia: la tasa más alta fue en la Ciudad de México, en enero de 2021, y desde 2022 las manchas casi desaparecen, aunque los casos sigan altos. Es decir, con el tiempo la pandemia se volvió más sincronizada entre estados, pero mucho menos mortal.
+
+## Conclusiones
+
+En general, los resultados muestran que la pandemia en México no tuvo un comportamiento uniforme ni en el tiempo ni entre estados. Los casos confirmados llegaron a su máximo en enero de 2022, mientras que las defunciones tuvieron su pico un año antes, en enero de 2021, cuando la mayoría de la población todavía no estaba vacunada. Esta separación entre contagios y muertes, junto con la reducción de las defunciones a partir de 2022, sugiere que la vacunación, la inmunidad adquirida por contagios previos y las características de la nueva variante influyeron en la gravedad de la enfermedad. Sin embargo, con estos datos no se puede concluir exactamente a qué se debió.
+
+Entre estados, los que tienen más población concentraron la mayor cantidad de casos y defunciones. Al ajustar por población y revisar la evolución estado por estado, aparecen diferencias en la intensidad y en el momento de cada ola. Las primeras olas se presentaron en momentos distintos según el estado, y la de 2022 ocurrió casi al mismo tiempo en todo el país. Sin embargo, la cantidad de casos registrados depende en parte de cuántas pruebas se hicieron en cada estado y periodo, y la base no trae ese número de forma directa.
+
+Para quienes toman decisiones, esto deja dos lecciones: los momentos de los picos son una señal confiable de cómo se movió la pandemia en el territorio, mientras que las comparaciones de niveles entre estados deben leerse con cuidado, porque reflejan en parte cuánto medía cada uno.
+
+## Limitaciones
+
+Los datos son casos y defunciones registrados, no el total real de contagios y muertes. Cuántos casos se confirmaban dependía de cuántas pruebas se hacían, y eso cambió a lo largo de la pandemia y de un estado a otro; por eso, una diferencia entre periodos o entre estados también puede deberse a cuánto se medía, y no solo a cuántas personas se contagiaban. Del mismo modo, una muerte solo aparece si quedó registrada como COVID, así que puede haber defunciones que no se cuentan. Además, la población de cada estado es un solo valor para todo el periodo, de modo que las tasas por cada 100 mil habitantes no reflejan cambios en la población entre 2020 y 2023. Por último, los datos están agregados por estado y por día: no incluyen edad, enfermedades previas ni vacunación de las personas, por lo que permiten describir cuándo y dónde hubo más casos, pero no explicar por qué.
