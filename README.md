@@ -102,6 +102,8 @@ La CLI de DuckDB debe ser de la misma versión que el paquete `duckdb` de Python
 
 Las bibliotecas de Python están fijadas en `uv.lock`.
 
+El `Dockerfile` fija las mismas versiones dentro del contenedor: Python 3.12.15, uv 0.13.1 y DuckDB CLI 2.0.1.
+
 ## Cómo reproducir el proyecto
 
 El análisis se puede reproducir de dos formas, con los mismos scripts, notebooks y funciones: con las herramientas instaladas en la computadora (opción A) o con Docker (opción B). Todos los comandos se corren **desde la raíz del repositorio**. Si se corren desde otra carpeta, los scripts no encuentran los archivos SQL.
@@ -289,3 +291,5 @@ Recurrimos a este apoyo porque la transformación que necesitaban estos datos re
 En el proyecto final usamos la misma herramienta. Las gráficas interactivas de plotly no se podían insertar en el reporte como las demás, porque no son imágenes sino páginas que se dibujan en el navegador: guardarlas como PNG requería instalar otras herramientas y les quitaba lo interactivo, y Quarto no lograba mostrarlas a partir de la salida del notebook. Con apoyo de la IA probamos esas opciones y llegamos a la solución: guardar cada gráfica como un archivo HTML con fig.write_html, insertarlo en el reporte con un iframe y agregar una excepción en el .gitignore para que esos archivos se versionen.
 
 También le pedimos a la IA que acomodara la estructura del repositorio de este README con el mismo formato de árbol que usa la profesora en la consigna del proyecto, para que se leyera con más claridad.
+
+Adicionalmente nos apoyamos de Claude para modificar el `Dockerfile` para que nos ayudara a fijar las versiones de Python, uv y la CLI de DuckDB para que fueran las mismas que usamos sin Docker con el fin de asegurar la reproducibilidad.
