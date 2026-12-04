@@ -104,7 +104,11 @@ Las bibliotecas de Python están fijadas en `uv.lock`.
 
 ## Cómo reproducir el proyecto
 
-Todos los comandos se corren **desde la raíz del repositorio**. Si se corren desde otra carpeta, el pipeline no encuentra los archivos SQL.
+El análisis se puede reproducir de dos formas, con los mismos scripts, notebooks y funciones: con las herramientas instaladas en la computadora (opción A) o con Docker (opción B). Todos los comandos se corren **desde la raíz del repositorio**. Si se corren desde otra carpeta, los scripts no encuentran los archivos SQL.
+
+### Opción A: sin Docker
+
+Requiere las herramientas de *Requisitos y versiones*: `uv`, la CLI de DuckDB, Bash, `curl`, `direnv` y, para el reporte, Quarto.
 
 1. Clonar el repositorio y entrar a él
 
@@ -113,10 +117,10 @@ git clone git@github.com:AlejHdezR96/progra-tres-tristes-terminales-covidosas.gi
 cd progra-tres-tristes-terminales-covidosas
 ```
 
-2. Instalar las dependencias de Python (requiere `uv`)
+2. Instalar las dependencias de Python. `--locked` instala exactamente las versiones de `uv.lock`, incluido JupyterLab:
 
 ```bash
-uv sync
+uv sync --locked
 ```
 
 3. Instalar la CLI de DuckDB, si no se tiene. El paquete `duckdb` de Python no la incluye:
@@ -125,30 +129,100 @@ uv sync
 curl https://install.duckdb.org | bash
 ```
 
-4. Descargar los datos y construir la base
+4. Configurar el ambiente
 
 ```bash
 direnv allow
+```
+
+`direnv allow` autoriza el `.envrc`, que define la variable `DB` (la ruta de la base, `data/db/covid.duckdb`) y activa el ambiente virtual. Desde ese momento, `direnv` carga ambas cosas cada vez que se entra a la carpeta del repositorio. Sin `direnv`, se puede cargar a mano con `source .envrc`.
+
+5. Descargar los datos y construir la base
+
+```bash
 bash pipelines/t01_download_data.sh
 bash pipelines/t02_build_db.sh
 ```
 
-`direnv allow` autoriza el `.envrc`, que define la variable `DB` (la ruta de la base, `data/db/covid.duckdb`) y activa el ambiente virtual. El primer script crea `data/raw` y descarga los cuatro CSV con `curl`; el segundo corre `sql/t01_raw.sql`, `sql/t02_clean.sql` y `sql/t03_model.sql`, en ese orden, sobre la base que indica `DB`. Se puede correr sobre una base vacía o repetirse: cada script reemplaza sus tablas.
+El primer script crea `data/raw` y descarga los cuatro CSV con `curl`. El segundo corre `sql/t01_raw.sql`, `sql/t02_clean.sql` y `sql/t03_model.sql`, en ese orden, sobre la base que indica `DB`, y termina con el mensaje `Base de datos construida correctamente`. Se puede correr sobre una base vacía o repetirse: cada script reemplaza sus tablas.
 
-Para recuperar solo un CSV original, por ejemplo el de confirmados:
+Para revisar la base, por ejemplo cuántas filas tiene `model` (deben ser 40,704):
 
 ```bash
-curl -L https://datos.covid-19.conacyt.mx/Downloads/Files/Casos_Diarios_Estado_Nacional_Confirmados_20230625.csv > data/raw/covid_confirmados.csv
+duckdb "$DB" -c "SELECT COUNT(*) FROM model.covid_diario"
 ```
 
-5. Correr los notebooks, en este orden:
+Si se abre una sesión interactiva con `duckdb "$DB"`, hay que salir con `.quit` antes de abrir los notebooks, para que no haya dos programas usando la base.
 
-   1. `notebooks/nb01_estructura_perfilado.ipynb`
-   2. `notebooks/nb02_preguntas_visualizaciones.ipynb`
+6. Abrir JupyterLab y correr los notebooks
 
-   Abrirlos en VS Code con el kernel del proyecto (`.venv`) y correrlos completos con *Run All*. El notebook 2 vuelve a generar las figuras en `docs/imgs/` cada vez que se corre.
+```bash
+uv run jupyter lab
+```
 
-6. Renderizar el reporte (requiere Quarto)
+JupyterLab se abre en el navegador. Dentro de `notebooks/`, correr completos (*Run* > *Run All Cells*), en este orden:
+
+   1. `nb01_estructura_perfilado.ipynb`
+   2. `nb02_preguntas_visualizaciones.ipynb`
+
+El notebook 2 vuelve a generar las figuras del reporte en `docs/imgs/` (PNG y, para las preguntas 6 y 7, HTML). El notebook 3 es opcional: guarda las gráficas que se probaron antes de elegir las del análisis. Para cerrar JupyterLab, `Ctrl+C` en la terminal.
+
+### Opción B: con Docker
+
+Solo requiere Docker con Docker Compose y una copia del repositorio. No hace falta instalar Python, `uv`, DuckDB ni JupyterLab: la imagen los trae. Docker Desktop debe estar encendido.
+
+1. Clonar el repositorio y entrar a él (igual que en la opción A)
+
+```bash
+git clone git@github.com:AlejHdezR96/progra-tres-tristes-terminales-covidosas.git
+cd progra-tres-tristes-terminales-covidosas
+```
+
+2. Construir la imagen e iniciar el servicio
+
+```bash
+docker compose build
+docker compose up -d
+```
+
+Si cambian las dependencias o el `Dockerfile`, hay que volver a correr `docker compose build`.
+
+3. Descargar los datos y construir la base, con los mismos scripts de la opción A
+
+```bash
+docker compose exec analysis bash pipelines/t01_download_data.sh
+docker compose exec analysis bash pipelines/t02_build_db.sh
+```
+
+Dentro del contenedor no se usa el `.envrc`: la variable `DB` la define `docker-compose.yml`.
+
+Para revisar la base desde el contenedor:
+
+```bash
+docker compose exec analysis bash -c 'duckdb "$DB" -c "SELECT COUNT(*) FROM model.covid_diario"'
+```
+
+Las comillas simples hacen que `$DB` se lea dentro del contenedor y no en la computadora.
+
+4. Abrir JupyterLab y correr los notebooks
+
+```bash
+docker compose logs analysis
+```
+
+En los logs aparece una dirección como `http://127.0.0.1:8888/lab?token=...`. Se abre en el navegador; el token es la contraseña de esa sesión y no se comparte. Ahí se corren los mismos notebooks y en el mismo orden que en la opción A. Las figuras que genera el notebook 2 aparecen en `docs/imgs/` de la computadora. Si el puerto 8888 está ocupado, se puede cambiar el de la computadora en `docker-compose.yml` (por ejemplo, `127.0.0.1:8889:8888`).
+
+5. Detener el servicio
+
+```bash
+docker compose down
+```
+
+El contenedor usa su propio ambiente de Python, en `/opt/venv`, y no el `.venv` local, aunque este se vea dentro de `/app` por el montaje. No hay que abrir la base desde los dos ambientes a la vez: antes de pasar de una opción a la otra, hay que cerrar los kernels y la sesión de `duckdb`.
+
+### Ver el reporte
+
+Requiere Quarto.
 
 ```bash
 quarto render docs/reporte.qmd
