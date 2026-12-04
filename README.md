@@ -93,8 +93,8 @@ curl https://install.duckdb.org | bash
 
 ```bash
 direnv allow
-bash pipeline/t01_download_data.sh
-bash pipeline/t02_build_db.sh
+bash pipelines/t01_download_data.sh
+bash pipelines/t02_build_db.sh
 ```
 
 `direnv allow` autoriza el `.envrc`, que define la variable `DB` (la ruta de la base, `data/db/covid.duckdb`) y activa el ambiente virtual. El primer script crea `data/raw` y descarga los cuatro CSV con `curl`; el segundo corre `sql/t01_raw.sql`, `sql/t02_clean.sql` y `sql/t03_model.sql`, en ese orden, sobre la base que indica `DB`. Se puede correr sobre una base vacía o repetirse: cada script reemplaza sus tablas.
