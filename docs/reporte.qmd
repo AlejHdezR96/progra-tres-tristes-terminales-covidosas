@@ -1,9 +1,10 @@
 ---
 title: "Una mirada a la evolución de la pandemia de Covid-19 en México"
 author: "Lesli Álvarez, Manuel Patiño y Carlos Hernández"
-date: 22 de noviembre de 2026
+date: 2026-12-04
+date-format: long
 lang: es
-format: 
+format:
   html:
     toc: true
     theme: cosmo
@@ -22,14 +23,18 @@ format:
 ## Resumen ejecutivo
 
 - **Los contagios y las muertes no llegaron al mismo tiempo.** El día con más casos confirmados fue el 17 de enero de 2022, con 81,302, mientras que las defunciones alcanzaron su máximo un año antes, en enero de 2021. Las olas más recientes tuvieron muchos contagios, pero cada vez menos muertes.
-- **Ajustar por población cambia el mapa.** Por cada 100 mil habitantes, los estados con más casos fueron la Ciudad de México, Baja California Sur y Colima; estados muy poblados, como el Estado de México, quedan por debajo cuando se compara de forma proporcional.
+- **Los estados con más casos por habitante también registraron más pruebas negativas.** La Ciudad de México, Baja California Sur y Colima tuvieron las tasas más altas de casos confirmados, y en casi todos los estados la tasa de negativos va a la par de la de confirmados. Parte de la diferencia entre estados se debe a cuántas pruebas hizo cada uno.
+- **El sur ocupa los últimos lugares en casos y en pruebas.** Chiapas, Michoacán, Veracruz, Guerrero, Oaxaca y Puebla quedan al final en confirmados y en negativos por habitante. Probablemente no tuvieron menos casos, sino menos pruebas.
+- **La ola más grande fue de las menos letales.** La cuarta ola, de diciembre de 2021 a abril de 2022, sumó alrededor de 1.79 millones de casos, pero tuvo 1.3 defunciones por cada 100 casos, contra 12.2 en la primera.
 - **Con el tiempo, la pandemia se sincronizó entre estados.** En las primeras olas, cada estado tuvo su pico en un momento distinto; en la de enero de 2022, los 32 estados lo tuvieron en las mismas semanas.
+- **Los estados que hicieron más pruebas registraron más muertes.** La correlación entre pruebas y defunciones por habitante es de 0.73. No quiere decir que las pruebas causaran muertes: donde se probaba más, era más probable que una muerte quedara registrada como COVID.
+- **Los estados que más pesan en el total no siempre son los más afectados por habitante.** El Estado de México es de los que más casos suman, pero tuvo 4,365 por cada 100 mil habitantes, contra 21,090 en la Ciudad de México.
 
 ## Resultados
 
 ### Los contagios y las muertes no llegaron al mismo tiempo
 
-![Casos diarios de COVID-19 en México. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P1_Casos_Diarios.png){fig-alt="Casos diarios de COVID-19 en México, desglosados en casos confirmados, defunciones, negativos y sospechosos."}
+![Casos diarios de COVID-19 en México: valor diario (línea clara) y media móvil de 7 días (línea oscura). Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P1_Casos_Diarios_Suavizado.png){fig-alt="Cuatro paneles, uno por indicador (confirmados, defunciones, negativos y sospechosos), con el valor diario y su media móvil de 7 días, de 2020 a 2023."}
 
 **Interpretación:** Alrededor de enero de 2022 aparece un pico en las cuatro variables (confirmados, defunciones, negativos y sospechosos). Se puede decir que fue un periodo complicado para México, porque hubo muchos casos confirmados, decesos, sospechosos e incluso negativos. Es probable que en ese momento ya se esperara una nueva ola y por eso se hicieran más pruebas, aunque la base no trae directamente el número de pruebas (se puede aproximar con los casos confirmados y las pruebas negativas), ni se especifica si fue constante a lo largo del periodo. Aun así, fue el periodo con más casos confirmados de covid: el día con más casos fue el 17 de enero de 2022, con 81,302.
 
@@ -39,11 +44,39 @@ El pico de defunciones se dio alrededor de enero de 2021. En México, la vacunac
 
 En la gráfica de casos confirmados se distinguen 6 olas de contagio, aunque la primera y la última se ven más tenues que las otras cuatro. Esto tiene sentido, ya que al principio el virus apenas se estaba propagando y, aunque ya había "muchos" casos, todavía no llegaba a la mayor parte de la población. La última ola, más tenue, podría explicarse por la inmunidad que dio la vacunación y por la inmunidad "natural" de quienes ya se habían contagiado. Además, para entonces circulaba otra variante (ómicron), que causaba una enfermedad más leve, y la gente se hacía menos pruebas.
 
-### Ajustar por población cambia el orden de los estados
+Los cuatro indicadores tienen rangos muy distintos: los confirmados van de 0 a 81,302 por día, mientras que las defunciones van de 0 a 1,495. En una escala lineal, las curvas menores se verían aplanadas y no dejarían comparar sus picos y valles. Por eso, la siguiente figura los muestra juntos en escala logarítmica.
 
-![Casos por cada 100 mil habitantes, por estado. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P3_Casos_100k_Estado.png){fig-alt="Casos confirmados de COVID-19 por cada 100 mil habitantes en cada estado (2020-2023), de mayor a menor tasa."}
+![Casos diarios de COVID-19 en México, media móvil de 7 días, en escala logarítmica. La escala hace que las olas se vean más parecidas en tamaño de lo que fueron. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P1_Casos_Diarios_Log.png){fig-alt="Cuatro curvas en una misma gráfica con escala logarítmica (confirmados, defunciones, negativos y sospechosos), de 2020 a 2023."}
 
-**Interpretación:** En números absolutos, la Ciudad de México, el Estado de México y Nuevo León fueron los estados con más casos confirmados: los tres tienen mucha población, una alta densidad o ambas cosas, así que es lógico que registraran más casos. Pero al ajustar por población, como en esta figura, el orden cambia: por cada 100 mil habitantes, los estados con más casos fueron la Ciudad de México, Baja California Sur y Colima, y el Estado de México queda en la mitad de abajo, porque sus muchos casos se explicaban sobre todo por su población. Aun así, este orden también depende de cuántas pruebas hacía cada estado; la Ciudad de México hizo muchas más por habitante que el resto, así que parte de su tasa alta puede deberse a que medía mejor.
+**Interpretación:** A lo largo de la pandemia, los cuatro indicadores suben y bajan al mismo ritmo de las olas, pero no en la misma proporción. Los confirmados son la curva que más cambia: en cada ola suben y bajan casi diez veces o más. Los negativos y los sospechosos se mueven mucho menos, lo que sugiere que la cantidad de pruebas no creció al ritmo de los contagios. En las olas más grandes, los confirmados incluso superan a los negativos, o sea que más de la mitad de las pruebas salía positiva. Las defunciones siguen la misma forma que los confirmados, pero con el tiempo se separan cada vez más de ellos. En los primeros dos años, la distancia entre ambas curvas es de un orden de magnitud. A partir de 2022 crece a dos o tres órdenes, de modo que olas con muchos contagios dejaron comparativamente muy pocas muertes registradas. Hacia el final del periodo, todas las curvas bajan, y los negativos también caen. Esto indica que, además de haber menos casos, también se hacían menos pruebas.
+
+### Los estados con más casos por habitante también registraron más pruebas negativas
+
+![Casos confirmados, defunciones, pruebas negativas y casos sospechosos por cada 100 mil habitantes, por estado, en escala logarítmica. Las líneas punteadas marcan la tasa nacional de cada indicador. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P2_Indicadores_Tasa100k.png){fig-alt="Barras horizontales por estado con las tasas por cada 100 mil habitantes de los cuatro indicadores, ordenadas de mayor a menor tasa de casos confirmados."}
+
+**Interpretación:** En esta gráfica se muestran las tasas de casos confirmados, defunciones, negativos y sospechosos de cada estado, ajustadas por población. La Ciudad de México, Baja California Sur y Colima tienen las tasas más altas de casos confirmados. Chiapas, Michoacán, Veracruz y Guerrero quedan al final. En casi todos los estados, la tasa de negativos va a la par de la de confirmados: los estados que registraron más casos también registraron más pruebas negativas. Eso sugiere que una parte de la diferencia entre estados se debe a cuántas pruebas hizo cada uno y no solo a cuántos contagios hubo. Las defunciones son el indicador más parejo, ya que la mayoría de los estados está cerca de la tasa nacional. Las excepciones son la Ciudad de México, muy por encima, y Chiapas, muy por debajo, y son también los extremos en pruebas. Los sospechosos, en cambio, no siguen un patrón claro y varían mucho de un estado a otro, lo que refleja diferencias en cómo cada estado clasificaba y cerraba sus casos.
+
+### El sur ocupa los últimos lugares en casos y en pruebas
+
+![Lugar de cada estado en la tasa por cada 100 mil habitantes de cada indicador (1 = la tasa más alta, 32 = la más baja). Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P3_Ranking_100k.png){fig-alt="Mapa de calor con un renglón por estado y una columna por indicador; cada celda indica el lugar del estado, de 1 a 32."}
+
+**Interpretación:** Esta gráfica muestra un mapa de calor con el lugar que ocupa cada estado en la tasa por cada 100 mil habitantes de los cuatro indicadores. Va de 1 a 32, uno por cada entidad federativa, y deja ver claramente el orden de los estados.
+
+Se puede observar que el lugar en confirmados casi sigue al de negativos para algunos estados: la Ciudad de México, Baja California Sur, Colima, San Luis Potosí y Tabasco están arriba en los dos. Eso indica que una tasa alta de confirmados se explica en buena parte por la capacidad de diagnóstico, no necesariamente por más transmisión.
+
+El sur aparece abajo por subregistro. Chiapas, Michoacán, Veracruz, Guerrero, Oaxaca y Puebla ocupan los últimos lugares en confirmados y en negativos. Probablemente no tuvieron menos casos, sino menos pruebas.
+
+El caso de Chiapas llama la atención: es el más extremo. Ocupa el último lugar en confirmados, defunciones y negativos, pero el primero en sospechosos. Campeche (4°) y Nayarit (5°) muestran algo parecido en sospechosos. Esto podría deberse a la calidad de las pruebas o incluso a un mal registro de los casos.
+
+La Ciudad de México ocupa el primer lugar en confirmados, defunciones y negativos, y el segundo en sospechosos. Esto puede deberse a su capacidad de prueba y a su densidad de población.
+
+### La ola más grande fue de las menos letales
+
+![Casos confirmados (izquierda, en miles) y letalidad (derecha, defunciones por cada 100 casos confirmados) en cada una de las seis olas. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.](imgs/P4_Olas_Conf_Letal.png){fig-alt="Dos gráficas de barras con las seis olas: a la izquierda, los casos confirmados de cada ola; a la derecha, su letalidad, que baja de más de 12 en la primera ola a menos de 1 en la quinta y la sexta."}
+
+Las olas se identificaron con los picos de la serie semanal de casos confirmados y los valles entre ellos; el procedimiento está en el notebook 2.
+
+**Interpretación:** La ola más grande fue la cuarta (del 20 de diciembre de 2021 al 17 de abril de 2022): alrededor de 1.79 millones de casos en solo 119 días, la más corta de todas. Aun así, fue mucho menos mortal que las primeras: la letalidad bajó de 12.2 defunciones por cada 100 casos en la primera ola a 1.3 en la cuarta y a 0.4 en la quinta. De la segunda a la quinta ola, cada una tuvo más contagios que la primera, pero cada vez murió una proporción menor de personas.
 
 ### Los picos no llegaron al mismo tiempo a todos los estados
 
@@ -53,14 +86,38 @@ Cada renglón es un estado y cada columna, una semana; entre más oscuro el colo
 
 **Interpretación:** En las primeras olas, cada estado tuvo su pico en un momento distinto: en la de 2020, unos llegaron a su máximo en mayo y otros hasta septiembre. En cambio, la ola de enero de 2022 aparece como una franja vertical que cruza los 32 estados: todos tuvieron su pico en las mismas semanas. En esa ola se registró la tasa de casos más alta, en Baja California Sur. Las defunciones cuentan otra historia: la tasa más alta fue en la Ciudad de México, en enero de 2021, y desde 2022 las manchas casi desaparecen, aunque los casos sigan altos. Es decir, con el tiempo la pandemia se volvió más sincronizada entre estados, pero mucho menos mortal.
 
+### Los estados que hicieron más pruebas registraron más muertes
+
+<iframe src="imgs/P6_Pruebas_Defunciones.html" width="100%" height="500" style="border:none;" title="Pruebas y defunciones registradas por estado"></iframe>
+
+*Pruebas y defunciones por cada 100 mil habitantes, por estado; el tamaño de cada punto indica la población. Al pasar el cursor se ve el nombre del estado. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.*
+
+**Interpretación:** Pasó lo contrario de lo que uno esperaría: los estados que hicieron más pruebas registraron más muertes por habitante (correlación de 0.73). La Ciudad de México hizo unas 68.2 mil pruebas por cada 100 mil habitantes y registró 490.5 muertes por cada 100 mil; Chiapas hizo unas 2,776 pruebas y registró 42.8 muertes. Esto no quiere decir que las pruebas causaran las muertes. Una muerte cuenta como COVID solo si se registró así, y eso era más probable donde se hacían pruebas. Donde se probaba poco, muchas muertes por COVID pudieron quedar registradas con otra causa. Por eso, las muertes registradas reflejan en parte cuánto medía cada estado, y comparar estados con estas cifras puede engañar.
+
+### Los estados que más pesan en el total no siempre son los más afectados por habitante
+
+<iframe src="imgs/P7_Treemap_Confirmados.html" width="100%" height="550" style="border:none;" title="Casos confirmados por estado"></iframe>
+
+*Casos confirmados por estado: el tamaño de cada rectángulo es el total de casos y el color, la tasa por cada 100 mil habitantes. Al pasar el cursor se ven los valores. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.*
+
+**Interpretación:** En los casos confirmados, el tamaño y el color no siempre coinciden. La Ciudad de México es el rectángulo más grande y también el más oscuro, con 21,090 casos por cada 100 mil habitantes. El Estado de México es de los más grandes, pero su color es claro: 4,365 casos por cada 100 mil habitantes. Su tamaño viene de su población, no de que le pegara más. Al revés, Baja California Sur y Colima son rectángulos chicos pero oscuros, con 16,273 y 9,223 casos por cada 100 mil. Chiapas es el más claro, con 1,045.
+
+<iframe src="imgs/P7_Treemap_Defunciones.html" width="100%" height="550" style="border:none;" title="Defunciones por estado"></iframe>
+
+*Defunciones por estado: el tamaño de cada rectángulo es el total de defunciones y el color, la tasa por cada 100 mil habitantes. Al pasar el cursor se ven los valores. Fuente: elaboración propia con datos de la SECIHTI, datos COVID-19, corte del 25 de junio de 2023.*
+
+En las defunciones pasa algo parecido. El Estado de México es el rectángulo más grande, pero su color es medio: 277.4 defunciones por cada 100 mil habitantes. La Ciudad de México también es de los más grandes, y es el más oscuro, con 490.5. Jalisco y Veracruz también son grandes, pero claros: 240.4 y 201.7 por cada 100 mil habitantes. En cambio, Baja California Sur, Baja California y Sonora son rectángulos más chicos con tonos oscuros: 347.2, 345.0 y 337.1. Chiapas vuelve a ser el más claro, con 42.8.
+
 ## Conclusiones
 
-En general, los resultados muestran que la pandemia en México no tuvo un comportamiento uniforme ni en el tiempo ni entre estados. Los casos confirmados llegaron a su máximo en enero de 2022, mientras que las defunciones tuvieron su pico un año antes, en enero de 2021, cuando la mayoría de la población todavía no estaba vacunada. Esta separación entre contagios y muertes, junto con la reducción de las defunciones a partir de 2022, sugiere que la vacunación, la inmunidad adquirida por contagios previos y las características de la nueva variante influyeron en la gravedad de la enfermedad. Sin embargo, con estos datos no se puede concluir exactamente a qué se debió.
+En general, los resultados muestran que la pandemia en México no tuvo un comportamiento uniforme ni en el tiempo ni entre estados. Los casos confirmados llegaron a su máximo en enero de 2022, mientras que las defunciones tuvieron su pico un año antes, en enero de 2021, cuando la mayoría de la población todavía no estaba vacunada. Por olas, la letalidad bajó de 12.2 defunciones por cada 100 casos en la primera a 1.3 en la cuarta, que fue la de más contagios, y a 0.4 en la quinta. Esta separación entre contagios y muertes, junto con la reducción de las defunciones a partir de 2022, sugiere que la vacunación, la inmunidad adquirida por contagios previos y las características de la nueva variante influyeron en la gravedad de la enfermedad. Sin embargo, con estos datos no se puede concluir exactamente a qué se debió.
 
-Entre estados, los que tienen más población concentraron la mayor cantidad de casos y defunciones. Al ajustar por población y revisar la evolución estado por estado, aparecen diferencias en la intensidad y en el momento de cada ola. Las primeras olas se presentaron en momentos distintos según el estado, y la de 2022 ocurrió casi al mismo tiempo en todo el país. Sin embargo, la cantidad de casos registrados depende en parte de cuántas pruebas se hicieron en cada estado y periodo, y la base no trae ese número de forma directa.
+Entre estados, los que tienen más población concentraron la mayor cantidad de casos y defunciones, pero su peso en el total no dice cuánto los afectó: el Estado de México suma muchos casos por su población, y su tasa por habitante es de las bajas. Al ajustar por población y revisar la evolución estado por estado, aparecen diferencias en la intensidad y en el momento de cada ola. Las primeras olas se presentaron en momentos distintos según el estado, y la de 2022 ocurrió casi al mismo tiempo en todo el país. Sin embargo, la cantidad de casos registrados depende en parte de cuántas pruebas se hicieron en cada estado y periodo, y la base no trae ese número de forma directa. Los estados que hicieron más pruebas por habitante, como la Ciudad de México, también registraron más casos y más muertes, mientras que los del sur, como Chiapas, quedaron al final en casi todos los indicadores, probablemente por subregistro.
 
-Para quienes toman decisiones, esto deja dos lecciones: los momentos de los picos son una señal confiable de cómo se movió la pandemia en el territorio, mientras que las comparaciones de niveles entre estados deben leerse con cuidado, porque reflejan en parte cuánto medía cada uno.
+Para quienes toman decisiones, esto deja dos lecciones: los momentos de los picos son una señal confiable de cómo se movió la pandemia en el territorio, mientras que las comparaciones de niveles entre estados deben leerse con cuidado, porque reflejan en parte cuánto medía cada uno. Para comparar estados conviene usar tasas por habitante y no totales, y revisar al mismo tiempo cuántas pruebas hizo cada uno.
 
 ## Limitaciones
 
 Los datos son casos y defunciones registrados, no el total real de contagios y muertes. Cuántos casos se confirmaban dependía de cuántas pruebas se hacían, y eso cambió a lo largo de la pandemia y de un estado a otro; por eso, una diferencia entre periodos o entre estados también puede deberse a cuánto se medía, y no solo a cuántas personas se contagiaban. Del mismo modo, una muerte solo aparece si quedó registrada como COVID, así que puede haber defunciones que no se cuentan. Además, la población de cada estado es un solo valor para todo el periodo, de modo que las tasas por cada 100 mil habitantes no reflejan cambios en la población entre 2020 y 2023. Por último, los datos están agregados por estado y por día: no incluyen edad, enfermedades previas ni vacunación de las personas, por lo que permiten describir cuándo y dónde hubo más casos, pero no explicar por qué.
+
+Cada análisis tiene además sus propias limitaciones. La letalidad por ola solo cuenta los casos que se confirmaron con una prueba. En la cuarta y la quinta ola, más de la mitad de las pruebas salieron positivas (52.7% y 50.8%), lo que puede significar que muchos contagios no se detectaron; si fue así, la letalidad real fue menor, y no sabemos por cuánto ni qué parte de su baja se debe a las vacunas. La relación entre pruebas y muertes la exageran los dos casos extremos, la Ciudad de México y Chiapas, y una correlación no demuestra causa; además, las pruebas se cuentan como registros y no como personas, así que alguien que se hizo varias pruebas cuenta varias veces. El lugar de cada estado muestra el orden, pero no qué tan grandes son las diferencias entre ellos. En las figuras con escala logarítmica, la misma distancia indica la misma proporción y no la misma diferencia en número de casos. Y en los treemaps, el color no deja leer valores exactos: hay que pasar el cursor sobre cada estado, y en el de casos la Ciudad de México estira la escala, de modo que la mayoría de los estados quedan en tonos parecidos.

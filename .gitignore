@@ -196,6 +196,7 @@ _site/
 **/*.quarto_ipynb
 
 *.html
+!docs/imgs/*.html
 
 # Base de datos
 *.duckdb

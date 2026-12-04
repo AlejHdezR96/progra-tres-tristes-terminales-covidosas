@@ -1,6 +1,10 @@
 # progra-tres-tristes-terminales-covidosas
 
-Repositorio de la Tarea 4 de Introducción a la Programación para Políticas Públicas: de datos crudos a un reporte reproducible sobre COVID-19 en México.
+Producto de datos reproducible sobre la evolución de la COVID-19 en México entre 2020 y 2023, por entidad federativa. El proyecto descarga los datos abiertos de casos diarios, los organiza en una base DuckDB con tres capas (`raw`, `clean` y `model`), los analiza en notebooks de Python y comunica los hallazgos en un reporte de Quarto. El análisis se puede reproducir de dos formas: con las herramientas instaladas en la computadora o con Docker.
+
+Proyecto final de Introducción a la Programación para Políticas Públicas, construido sobre la Tarea 4. Los cambios respecto a esa entrega están en [`CHANGELOG.md`](CHANGELOG.md).
+
+**Reporte publicado:** <https://alejhdezr96.github.io/progra-tres-tristes-terminales-covidosas/>
 
 **Equipo:** Lesli Álvarez, Manuel Patiño y Carlos Hernández.
 
@@ -43,6 +47,24 @@ En los archivos originales, cada fila es una entidad y cada columna un día. En 
 - **Fila nacional:** se excluye de `model`, porque es la suma de las 32 entidades; si se queda, cualquier suma cuenta el país dos veces.
 - **Revisión de calidad:** no hay entidades ni días duplicados, celdas vacías, valores no numéricos ni negativos. Los ceros son días sin casos y se conservan.
 - **Advertencia:** los casos y las defunciones son los registrados. Dependen de cuántas pruebas se hacían en cada estado y momento, y de si la muerte quedó registrada como COVID.
+
+## Requisitos y versiones
+
+El proyecto se desarrolló y se probó en Ubuntu (WSL2) con estas versiones:
+
+| Herramienta | Versión | Para qué se usa | Modalidad |
+|---|---|---|---|
+| Bash y `curl` | 5.3 y 8.18 | Correr los scripts y descargar los datos | Sin Docker |
+| `uv` | 0.13.1 | Instalar Python y las dependencias del proyecto | Sin Docker |
+| Python | 3.12 | Notebooks y paquete `progra` | Sin Docker |
+| DuckDB CLI | 2.0.1 | Construir la base de datos | Sin Docker |
+| `direnv` | 2.37.1 | Cargar la variable `DB` y el ambiente virtual al entrar al repositorio | Sin Docker |
+| Docker y Docker Compose | 29.9 y 5.7 | Construir la imagen y levantar JupyterLab | Con Docker |
+| Quarto | 1.11.9 | Renderizar el reporte | Fuera del contenedor, en las dos modalidades |
+
+La CLI de DuckDB debe ser de la misma versión que el paquete `duckdb` de Python (2.0.1), para que la base que construyen los scripts se pueda leer desde los notebooks. El paquete de Python no incluye la CLI: se instala aparte con `curl https://install.duckdb.org | bash`.
+
+Las bibliotecas de Python están fijadas en `uv.lock`.
 
 ## Cómo reproducir el proyecto
 
@@ -109,14 +131,34 @@ El reporte está en `docs/reporte.qmd`.
 - **Audiencia:** tomadores de decisiones y personas interesadas en políticas de salud pública que quieran entender cómo se comportó la pandemia en el tiempo y en el territorio.
 - **Hallazgos principales:**
   - Los contagios y las muertes no llegaron al mismo tiempo: el día con más casos confirmados fue el 17 de enero de 2022, mientras que las defunciones alcanzaron su máximo en enero de 2021.
-  - Ajustar por población cambia el mapa: por cada 100 mil habitantes, los estados con más casos fueron la Ciudad de México, Baja California Sur y Colima.
+  - Los estados con más casos por habitante (la Ciudad de México, Baja California Sur y Colima) también registraron más pruebas negativas: parte de la diferencia entre estados se debe a cuántas pruebas hizo cada uno.
+  - El sur ocupa los últimos lugares en casos y en pruebas por habitante, probablemente por subregistro.
+  - La ola más grande, la cuarta, fue de las menos letales: 1.3 defunciones por cada 100 casos, contra 12.2 en la primera.
   - Con el tiempo, la pandemia se sincronizó entre estados: en la ola de enero de 2022, los 32 estados tuvieron su pico en las mismas semanas.
-- **Figuras del reporte,** en `docs/imgs/`:
-  - `P1_Casos_Diarios.png`: casos, defunciones, pruebas negativas y sospechosos por día.
-  - `P3_Casos_100k_Estado.png`: casos por cada 100 mil habitantes, por estado.
+  - Los estados que hicieron más pruebas registraron más muertes por habitante (correlación de 0.73), porque donde se probaba más era más probable registrar una muerte como COVID.
+  - Los estados que más pesan en el total no siempre son los más afectados por habitante, como el Estado de México.
+- **Figuras del reporte,** en `docs/imgs/`, todas generadas por el notebook 2:
+  - `P1_Casos_Diarios_Suavizado.png`: casos, defunciones, pruebas negativas y sospechosos por día, con su media móvil de 7 días.
+  - `P1_Casos_Diarios_Log.png`: los cuatro indicadores en una misma gráfica, en escala logarítmica.
+  - `P2_Indicadores_Tasa100k.png`: los cuatro indicadores por cada 100 mil habitantes, por estado.
+  - `P3_Ranking_100k.png`: lugar de cada estado en la tasa de cada indicador.
+  - `P4_Olas_Conf_Letal.png`: casos y letalidad por ola.
   - `P5_picos.png`: casos y defunciones por estado y semana, por cada 100 mil habitantes.
+  - `P6_Pruebas_Defunciones.html`: pruebas contra defunciones por estado (interactiva).
+  - `P7_Treemap_Confirmados.html` y `P7_Treemap_Defunciones.html`: total contra tasa por habitante, por estado (interactivas).
 
-- **Otras figuras del notebook 2,** también en `docs/imgs/`: `P2_Confirmados_Estado.png` y `P2_Defunciones_Estado.png` (totales por estado), `P4_Olas_Conf_Letal.png` (casos y letalidad por ola) y `P6_Pruebas_Muertes.png` (pruebas contra muertes por estado).
+  Las figuras interactivas se guardan como HTML con `fig.write_html` y se insertan en el reporte con un `iframe`; necesitan conexión a internet para cargar plotly.
+
+## Limitaciones conocidas
+
+Las limitaciones de los datos están en la sección *Limitaciones* del reporte.
+
+Sobre la reproducción del proyecto:
+
+- **La descarga depende del portal.** Los datos no se versionan en el repositorio: el script los baja del portal COVID-19 de la SECIHTI. El corte del 25 de junio de 2023 es el final, así que el contenido no cambia, pero si el portal deja de publicar los archivos, la descarga falla.
+- **Quarto queda fuera de Docker.** En las dos modalidades, el reporte se renderiza en la computadora, y GitHub Actions lo publica con las figuras que ya están en `docs/imgs/`. Ni Actions ni Docker vuelven a correr los notebooks.
+- **Las figuras interactivas necesitan internet.** Las de las preguntas 6 y 7 cargan la biblioteca plotly desde la red; sin conexión, esas tres figuras no se ven.
+- **Los notebooks se corren desde su carpeta.** Usan rutas relativas (`../docs/imgs/`), así que deben abrirse desde `notebooks/`, como lo hacen JupyterLab y VS Code.
 
 ## Reflexión
 
@@ -126,8 +168,10 @@ El reporte está en `docs/reporte.qmd`.
 
 **¿Qué cambiaríamos con más tiempo?** Cruzaríamos esta base con otras fuentes: los datos abiertos de la Secretaría de Salud, con información de cada caso, como edad y comorbilidades; los registros de instituciones de salud como el IMSS y el ISSSTE; y las estadísticas de defunciones y la información demográfica del INEGI. Con eso podríamos explicar mejor las diferencias entre estados e incluso construir un modelo propio para estimar cuántos contagios y muertes no quedaron registrados.
 
-## Declaración de uso de IA
+## Uso de inteligencia artificial
 
 Los scripts `sql/02_clean.sql` y `sql/03_model.sql` se elaboraron con apoyo de la IA (Claude). El equipo definió qué debía hacer cada capa y tomó las decisiones de diseño: dejar `clean` en formato ancho con tipos y nombres estandarizados, pasar a formato largo en `model`, registrar como `NULL` los días sin levantamiento en lugar de ponerlos en cero, y excluir la fila nacional para no contar el país dos veces. Con esas indicaciones, la IA propuso el código; el equipo lo revisó, lo probó y verificó sus resultados (conteos por capa, ausencia de duplicados y que los totales coincidieran con la fila nacional).
 
 Recurrimos a este apoyo porque la transformación que necesitaban estos datos requería herramientas de SQL que todavía no habíamos trabajado a fondo en el curso, como `UNPIVOT`, la selección de columnas con `COLUMNS(...)`, la conversión de fechas con `strptime` y las consultas con `WITH`. Esto nos permitió avanzar con el análisis y, a la vez, entender cómo funcionan estas herramientas.
+
+En el proyecto final usamos la misma herramienta. Las gráficas interactivas de plotly no se podían insertar en el reporte como las demás, porque no son imágenes sino páginas que se dibujan en el navegador: guardarlas como PNG requería instalar otras herramientas y les quitaba lo interactivo, y Quarto no lograba mostrarlas a partir de la salida del notebook. Con apoyo de la IA probamos esas opciones y llegamos a la solución: guardar cada gráfica como un archivo HTML con fig.write_html, insertarlo en el reporte con un iframe y agregar una excepción en el .gitignore para que esos archivos se versionen.
