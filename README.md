@@ -53,6 +53,7 @@ Como es el corte final del portal, los archivos no cambian al volver a descargar
 │   ├── nb01_estructura_perfilado.ipynb
 │   ├── nb02_preguntas_visualizaciones.ipynb
 │   └── nb03_exploracion_visualizaciones_pruebas.ipynb
+├── evidencias/               # capturas de la verificación en las dos modalidades
 ├── docs/
 │   ├── reporte.qmd           # reporte en Quarto
 │   └── imgs/                 # figuras del reporte (se versionan)
@@ -244,6 +245,10 @@ quarto render .
 
 El resultado queda en `_site/`, que no se sube al repositorio.
 
+## Verificación de las dos modalidades
+
+Probamos las dos opciones desde un clon nuevo del repositorio, sin datos ni base de datos previos: primero sin Docker y después con Docker. En la carpeta `evidencias/` están las capturas de pantalla de cada paso en las dos modalidades.
+
 ## Reporte
 
 El reporte está en `docs/reporte.qmd`.
@@ -299,3 +304,5 @@ En el proyecto final usamos la misma herramienta. Las gráficas interactivas de 
 También le pedimos a la IA que acomodara la estructura del repositorio de este README con el mismo formato de árbol que usa la profesora en la consigna del proyecto, para que se leyera con más claridad.
 
 Adicionalmente nos apoyamos de Claude para modificar el `Dockerfile` para que nos ayudara a fijar las versiones de Python, uv y la CLI de DuckDB para que fueran las mismas que usamos sin Docker con el fin de asegurar la reproducibilidad.
+
+Por último, usamos la IA para darle formato a este README.
