@@ -36,9 +36,9 @@ En los archivos originales, cada fila es una entidad y cada columna un día. En 
 
 | Capa | Script | Qué hace | Tablas y filas |
 |---|---|---|---|
-| `raw` | `sql/01_raw.sql` | Carga los cuatro CSV tal como vienen, todo como texto (`all_varchar = true`), lo que conserva el cero a la izquierda de `cve_ent`. | 4 tablas de 33 filas |
-| `clean` | `sql/02_clean.sql` | Nombres de entidad en minúsculas y con guion bajo, población y conteos a `INTEGER`. Sigue en formato ancho. | 4 tablas de 33 filas |
-| `model` | `sql/03_model.sql` | Pasa las cuatro tablas a formato largo (una fila por entidad y día) y las une en `model.covid_diario`. | 1 tabla de 40,704 filas |
+| `raw` | `sql/t01_raw.sql` | Carga los cuatro CSV tal como vienen, todo como texto (`all_varchar = true`), lo que conserva el cero a la izquierda de `cve_ent`. | 4 tablas de 33 filas |
+| `clean` | `sql/t02_clean.sql` | Nombres de entidad en minúsculas y con guion bajo, población y conteos a `INTEGER`. Sigue en formato ancho. | 4 tablas de 33 filas |
+| `model` | `sql/t03_model.sql` | Pasa las cuatro tablas a formato largo (una fila por entidad y día) y las une en `model.covid_diario`. | 1 tabla de 40,704 filas |
 
 ## Decisiones de limpieza y advertencias
 
@@ -92,10 +92,12 @@ curl https://install.duckdb.org | bash
 4. Descargar los datos y construir la base
 
 ```bash
-bash pipeline/etl-covid.sh
+direnv allow
+bash pipeline/t01_download_data.sh
+bash pipeline/t02_build_db.sh
 ```
 
-El script crea las carpetas `data/raw` y `data/db`, descarga los cuatro CSV con `curl` y corre `sql/01_raw.sql`, `sql/02_clean.sql` y `sql/03_model.sql`, en ese orden, sobre `data/db/covid.duckdb`. Se puede correr sobre una base vacía o repetirse: cada script reemplaza sus tablas.
+`direnv allow` autoriza el `.envrc`, que define la variable `DB` (la ruta de la base, `data/db/covid.duckdb`) y activa el ambiente virtual. El primer script crea `data/raw` y descarga los cuatro CSV con `curl`; el segundo corre `sql/t01_raw.sql`, `sql/t02_clean.sql` y `sql/t03_model.sql`, en ese orden, sobre la base que indica `DB`. Se puede correr sobre una base vacía o repetirse: cada script reemplaza sus tablas.
 
 Para recuperar solo un CSV original, por ejemplo el de confirmados:
 
@@ -170,7 +172,7 @@ Sobre la reproducción del proyecto:
 
 ## Uso de inteligencia artificial
 
-Los scripts `sql/02_clean.sql` y `sql/03_model.sql` se elaboraron con apoyo de la IA (Claude). El equipo definió qué debía hacer cada capa y tomó las decisiones de diseño: dejar `clean` en formato ancho con tipos y nombres estandarizados, pasar a formato largo en `model`, registrar como `NULL` los días sin levantamiento en lugar de ponerlos en cero, y excluir la fila nacional para no contar el país dos veces. Con esas indicaciones, la IA propuso el código; el equipo lo revisó, lo probó y verificó sus resultados (conteos por capa, ausencia de duplicados y que los totales coincidieran con la fila nacional).
+Los scripts `sql/t02_clean.sql` y `sql/t03_model.sql` se elaboraron con apoyo de la IA (Claude). El equipo definió qué debía hacer cada capa y tomó las decisiones de diseño: dejar `clean` en formato ancho con tipos y nombres estandarizados, pasar a formato largo en `model`, registrar como `NULL` los días sin levantamiento en lugar de ponerlos en cero, y excluir la fila nacional para no contar el país dos veces. Con esas indicaciones, la IA propuso el código; el equipo lo revisó, lo probó y verificó sus resultados (conteos por capa, ausencia de duplicados y que los totales coincidieran con la fila nacional).
 
 Recurrimos a este apoyo porque la transformación que necesitaban estos datos requería herramientas de SQL que todavía no habíamos trabajado a fondo en el curso, como `UNPIVOT`, la selección de columnas con `COLUMNS(...)`, la conversión de fechas con `strptime` y las consultas con `WITH`. Esto nos permitió avanzar con el análisis y, a la vez, entender cómo funcionan estas herramientas.
 
