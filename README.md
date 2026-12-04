@@ -34,6 +34,8 @@ Como es el corte final del portal, los archivos no cambian al volver a descargar
 
 ```text
 .
+├── .github/workflows/
+│   └── pages.yml             # publica el sitio en GitHub Pages
 ├── data/
 │   ├── raw/                  # CSV descargados (no se versionan)
 │   └── db/                   # base covid.duckdb (no se versiona)
@@ -58,6 +60,8 @@ Como es el corte final del portal, los archivos no cambian al volver a descargar
 ├── docker-compose.yml
 ├── .dockerignore
 ├── .envrc                    # variable DB y ambiente virtual (sin secretos)
+├── _quarto.yml               # configuración del sitio de Quarto
+├── index.qmd                 # página de inicio del sitio
 ├── pyproject.toml
 ├── uv.lock
 ├── CHANGELOG.md
@@ -224,19 +228,21 @@ El contenedor usa su propio ambiente de Python, en `/opt/venv`, y no el `.venv` 
 
 ### Ver el reporte
 
-Requiere Quarto.
+El reporte está publicado en <https://alejhdezr96.github.io/progra-tres-tristes-terminales-covidosas/>. Cada vez que se integran cambios del reporte o de sus figuras a `main`, GitHub Actions vuelve a generar el sitio y lo publica en GitHub Pages; no corre los notebooks, usa las figuras ya guardadas en `docs/imgs/`.
+
+Para verlo en la computadora (requiere Quarto, fuera de Docker en las dos opciones):
 
 ```bash
-quarto render docs/reporte.qmd
+quarto preview . --port 13002
 ```
 
-Esto genera `docs/reporte.html` (no se sube al repositorio).
-
-Para verlo en el navegador (en `http://localhost:13002`) se utiliza:
+Arma el sitio, con la página de inicio y el reporte, y lo abre en `http://localhost:13002`. Para generarlo sin abrirlo:
 
 ```bash
-quarto preview docs/reporte.qmd --port 13002
+quarto render .
 ```
+
+El resultado queda en `_site/`, que no se sube al repositorio.
 
 ## Reporte
 

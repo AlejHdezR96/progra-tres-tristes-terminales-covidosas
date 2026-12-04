@@ -1,0 +1,15 @@
+---
+title: "COVID-19 en México, 2020-2023"
+subtitle: "Casos confirmados y defunciones por entidad federativa"
+lang: es
+---
+
+Este sitio presenta un análisis de cómo evolucionaron los casos confirmados y las defunciones por COVID-19 en México entre 2020 y 2023, y de cómo variaron entre las 32 entidades federativas.
+
+Los datos son los casos diarios por estado del portal COVID-19 de la SECIHTI, con corte final al 25 de junio de 2023. Se organizan en una base DuckDB con tres capas (`raw`, `clean` y `model`), se analizan en notebooks de Python y los hallazgos se comunican en el reporte.
+
+[Ver el reporte completo](docs/reporte.qmd)
+
+El código, los scripts que descargan los datos y las instrucciones para reproducir el análisis (con o sin Docker) están en el [repositorio del proyecto](https://github.com/AlejHdezR96/progra-tres-tristes-terminales-covidosas).
+
+**Equipo:** Lesli Álvarez, Manuel Patiño y Carlos Hernández.
