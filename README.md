@@ -30,6 +30,42 @@ Como es el corte final del portal, los archivos no cambian al volver a descargar
 
 **Alcance:** las 32 entidades federativas, de febrero de 2020 a junio de 2023. Las columnas que más se usan son `fecha`, `entidad`, `poblacion`, `confirmados` y `defunciones`; `negativos` se usa para estimar cuántas pruebas se hicieron.
 
+## Estructura del repositorio
+
+```text
+.
+├── data/
+│   ├── raw/                  # CSV descargados (no se versionan)
+│   └── db/                   # base covid.duckdb (no se versiona)
+├── pipelines/
+│   ├── t01_download_data.sh  # descarga los cuatro CSV
+│   └── t02_build_db.sh       # construye las capas raw, clean y model
+├── sql/
+│   ├── t01_raw.sql
+│   ├── t02_clean.sql
+│   └── t03_model.sql
+├── src/progra/db/
+│   ├── mydb.py               # conexión a la base
+│   └── consultas.py          # consultas que usan los notebooks
+├── notebooks/
+│   ├── nb01_estructura_perfilado.ipynb
+│   ├── nb02_preguntas_visualizaciones.ipynb
+│   └── nb03_exploracion_visualizaciones_pruebas.ipynb
+├── docs/
+│   ├── reporte.qmd           # reporte en Quarto
+│   └── imgs/                 # figuras del reporte (se versionan)
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
+├── .envrc                    # variable DB y ambiente virtual (sin secretos)
+├── pyproject.toml
+├── uv.lock
+├── CHANGELOG.md
+└── README.md
+```
+
+Los datos y la base no están en el repositorio: se generan con los scripts de `pipelines/`. El notebook 3 guarda las gráficas que se probaron antes de elegir las del análisis; no es necesario correrlo para reproducir el reporte.
+
 ## Unidad de observación y capas
 
 En los archivos originales, cada fila es una entidad y cada columna un día. En el análisis, cada fila es una entidad en un día.
@@ -177,3 +213,5 @@ Los scripts `sql/t02_clean.sql` y `sql/t03_model.sql` se elaboraron con apoyo de
 Recurrimos a este apoyo porque la transformación que necesitaban estos datos requería herramientas de SQL que todavía no habíamos trabajado a fondo en el curso, como `UNPIVOT`, la selección de columnas con `COLUMNS(...)`, la conversión de fechas con `strptime` y las consultas con `WITH`. Esto nos permitió avanzar con el análisis y, a la vez, entender cómo funcionan estas herramientas.
 
 En el proyecto final usamos la misma herramienta. Las gráficas interactivas de plotly no se podían insertar en el reporte como las demás, porque no son imágenes sino páginas que se dibujan en el navegador: guardarlas como PNG requería instalar otras herramientas y les quitaba lo interactivo, y Quarto no lograba mostrarlas a partir de la salida del notebook. Con apoyo de la IA probamos esas opciones y llegamos a la solución: guardar cada gráfica como un archivo HTML con fig.write_html, insertarlo en el reporte con un iframe y agregar una excepción en el .gitignore para que esos archivos se versionen.
+
+También le pedimos a la IA que acomodara la estructura del repositorio de este README con el mismo formato de árbol que usa la profesora en la consigna del proyecto, para que se leyera con más claridad.
